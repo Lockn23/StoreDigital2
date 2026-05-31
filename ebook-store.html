@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pustaka Digital — Toko E-Book Terbaik</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFF9F0;
+    --ink: #1A1208;
+    --ink-muted: #5C4D3A;
+    --ink-light: #9C8B77;
+    --gold: #C9922A;
+    --gold-light: #F0D49A;
+    --gold-pale: #FBF0D6;
+    --rust: #B94B2A;
+    --sage: #4A6741;
+    --border: rgba(26,18,8,0.12);
+    --border-strong: rgba(26,18,8,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-muted);
+    font-size: 0.9rem; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .btn-nav {
+    padding: 8px 20px; border-radius: 40px;
+    background: var(--ink); color: var(--cream);
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    transition: background 0.2s, transform 0.1s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-nav:hover { background: var(--gold); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    padding: 6rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; right: -5%; width: 55%; height: 120%;
+    background: var(--gold-pale);
+    border-radius: 60% 0 0 60%;
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold-pale); color: var(--gold);
+    border: 1px solid var(--gold-light);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 5px 14px;
+    border-radius: 40px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.15; font-weight: 700;
+    letter-spacing: -0.03em; margin-bottom: 1.25rem;
+  }
+  .hero h1 em {
+    color: var(--gold); font-style: italic;
+  }
+  .hero p {
+    font-size: 1.05rem; color: var(--ink-muted);
+    max-width: 460px; margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+  .hero-cta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px; border-radius: 40px;
+    background: var(--ink); color: var(--cream);
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover {
+    background: var(--gold); transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,146,42,0.3);
+  }
+  .btn-outline {
+    padding: 14px 28px; border-radius: 40px;
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--border-strong); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 400;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* HERO BOOKS STACK */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+    height: 420px;
+  }
+  .book-stack { position: relative; width: 280px; height: 360px; }
+  .book-card {
+    position: absolute;
+    width: 180px; height: 240px;
+    border-radius: 4px 12px 12px 4px;
+    display: flex; flex-direction: column;
+    padding: 1.25rem;
+    box-shadow: 6px 6px 24px rgba(26,18,8,0.18);
+    transition: transform 0.3s;
+  }
+  .book-card:nth-child(1) {
+    background: linear-gradient(135deg, #2C4A6E 0%, #1A2E44 100%);
+    top: 40px; left: 0; transform: rotate(-6deg);
+  }
+  .book-card:nth-child(2) {
+    background: linear-gradient(135deg, #4A3728 0%, #2C1E14 100%);
+    top: 20px; left: 50px; transform: rotate(-1deg);
+  }
+  .book-card:nth-child(3) {
+    background: linear-gradient(135deg, #C9922A 0%, #8B6119 100%);
+    top: 0; left: 100px; transform: rotate(4deg);
+  }
+  .book-card:hover { transform: translateY(-8px) rotate(0deg) !important; }
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; color: rgba(255,255,255,0.95);
+    font-weight: 600; margin-top: auto;
+    line-height: 1.3;
+  }
+  .book-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .book-spine {
+    position: absolute; left: -12px; top: 0; bottom: 0;
+    width: 14px; border-radius: 4px 0 0 4px;
+  }
+  .book-card:nth-child(1) .book-spine { background: #1A2E44; }
+  .book-card:nth-child(2) .book-spine { background: #1E110A; }
+  .book-card:nth-child(3) .book-spine { background: #6B430E; }
+  .stats-float {
+    position: absolute; bottom: 0; right: -20px;
+    background: white; border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 32px rgba(26,18,8,0.12);
+    border: 1px solid var(--border);
+  }
+  .stats-float .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--gold);
+  }
+  .stats-float .label { font-size: 0.78rem; color: var(--ink-light); }
+
+  /* CATEGORIES */
+  .section { padding: 5rem 5rem; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .section-sub { color: var(--ink-muted); margin-bottom: 3rem; }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+  .cat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem 1rem;
+    text-align: center; cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none; color: var(--ink);
+    display: block;
+  }
+  .cat-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 24px rgba(201,146,42,0.12);
+    transform: translateY(-3px);
+  }
+  .cat-emoji { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .cat-name { font-size: 0.88rem; font-weight: 500; }
+  .cat-count { font-size: 0.76rem; color: var(--ink-light); margin-top: 2px; }
+
+  /* BOOKS GRID */
+  .books-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .filter-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .pill {
+    padding: 7px 16px; border-radius: 40px;
+    border: 1px solid var(--border); background: white;
+    font-size: 0.82rem; cursor: pointer;
+    transition: all 0.2s; color: var(--ink-muted);
+  }
+  .pill:hover, .pill.active {
+    border-color: var(--gold); color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .book-item {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--border); overflow: hidden;
+    transition: all 0.25s; cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .book-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(26,18,8,0.1);
+    border-color: var(--border-strong);
+  }
+  .book-cover {
+    height: 180px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+  .book-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--rust); color: white;
+    font-size: 0.7rem; font-weight: 500; padding: 3px 8px;
+    border-radius: 20px;
+  }
+  .book-badge.new { background: var(--sage); }
+  .book-info { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+  .book-category { font-size: 0.73rem; color: var(--gold); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .book-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600;
+    line-height: 1.3; margin-bottom: 4px;
+  }
+  .book-author { font-size: 0.8rem; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .book-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+  .book-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  }
+  .book-price .old {
+    font-size: 0.78rem; color: var(--ink-light);
+    text-decoration: line-through; font-family: 'DM Sans', sans-serif;
+    font-weight: 400; margin-right: 4px;
+  }
+  .btn-buy {
+    padding: 8px 16px; border-radius: 30px;
+    background: var(--ink); color: white;
+    border: none; cursor: pointer;
+    font-size: 0.8rem; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-buy:hover { background: var(--gold); transform: scale(1.03); }
+  .book-rating { font-size: 0.78rem; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .book-rating span { color: #E4A317; }
+
+  /* FEATURED */
+  .featured-section {
+    background: var(--ink); color: var(--cream);
+    padding: 5rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .featured-section .section-label { color: var(--gold); }
+  .featured-section .section-title { color: var(--cream); }
+  .featured-section p { color: rgba(250,247,242,0.7); margin-bottom: 1.5rem; }
+  .featured-list { list-style: none; }
+  .featured-list li {
+    padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.9rem; color: rgba(250,247,242,0.8);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .featured-list li::before { content: '✦'; color: var(--gold); font-size: 0.7rem; }
+  .featured-visual {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .feat-stat {
+    background: rgba(255,255,255,0.06); border-radius: 12px;
+    padding: 1.25rem; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .feat-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold);
+  }
+  .feat-stat .lbl { font-size: 0.78rem; color: rgba(250,247,242,0.5); margin-top: 2px; }
+
+  /* TESTIMONIALS */
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .testi-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .stars { color: #E4A317; font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .testi-text { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gold-pale); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 600; color: var(--gold);
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 0.85rem; font-weight: 500; }
+  .author-loc { font-size: 0.76rem; color: var(--ink-light); }
+
+  /* HOW IT WORKS */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .step-card { text-align: center; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--gold-pale); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin: 0 auto 1rem;
+    border: 2px solid var(--gold-light);
+  }
+  .step-title { font-weight: 500; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.88rem; color: var(--ink-muted); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--gold-pale);
+    border-top: 1px solid var(--gold-light);
+    border-bottom: 1px solid var(--gold-light);
+    padding: 4rem 5rem; text-align: center;
+  }
+  .cta-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; margin-bottom: 0.75rem;
+  }
+  .cta-banner p { color: var(--ink-muted); margin-bottom: 2rem; }
+  .email-form {
+    display: flex; gap: 0.75rem; max-width: 420px;
+    margin: 0 auto; flex-wrap: wrap; justify-content: center;
+  }
+  .email-form input {
+    flex: 1; min-width: 220px; padding: 12px 18px;
+    border: 1px solid var(--border-strong); border-radius: 40px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    background: white; color: var(--ink); outline: none;
+  }
+  .email-form input:focus { border-color: var(--gold); }
+  .email-form button {
+    padding: 12px 28px; border-radius: 40px;
+    background: var(--ink); color: var(--cream);
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .email-form button:hover { background: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(250,247,242,0.6);
+    padding: 4rem 5rem 2rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-brand .nav-logo { color: var(--cream); display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 260px; }
+  footer h4 { color: var(--cream); font-size: 0.85rem; font-weight: 500; margin-bottom: 1rem; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  footer ul li a {
+    color: rgba(250,247,242,0.6); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  footer ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem 5rem 1.5rem;
+    background: var(--ink);
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; color: rgba(250,247,242,0.35);
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(26,18,8,0.6); z-index: 1000;
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 24px;
+    padding: 2.5rem; max-width: 420px; width: 100%;
+    position: relative; animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--cream); border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer;
+    font-size: 1.1rem; color: var(--ink-muted);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 0.25rem;
+  }
+  .modal .modal-author { font-size: 0.85rem; color: var(--ink-light); margin-bottom: 1.25rem; }
+  .modal-cover {
+    width: 100%; height: 160px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; margin-bottom: 1.25rem;
+  }
+  .modal-desc { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-price-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .modal-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+  }
+  .btn-buy-full {
+    width: 100%; padding: 14px; border-radius: 40px;
+    background: var(--ink); color: white; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-buy-full:hover { background: var(--gold); }
+  .modal-features { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .feat-tag {
+    font-size: 0.76rem; padding: 4px 10px; border-radius: 20px;
+    background: var(--gold-pale); color: var(--gold);
+    border: 1px solid var(--gold-light);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--sage); color: white;
+    padding: 14px 22px; border-radius: 12px;
+    font-size: 0.9rem; z-index: 9999;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 4rem 2rem; text-align: center; }
+    .hero::before { display: none; }
+    .hero-visual { display: none; }
+    .hero-cta { justify-content: center; }
+    .section { padding: 3rem 2rem; }
+    .featured-section { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem 2rem; }
+    .footer-bottom { padding: 1.5rem 2rem; }
+    .cta-banner { padding: 3rem 2rem; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Pustaka<span>Digital</span></a>
+  <ul class="nav-links">
+    <li><a href="#kategori">Kategori</a></li>
+    <li><a href="#buku">E-Book</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#buku" class="btn-nav">Jelajahi Buku</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">✦ Koleksi E-Book Premium</div>
+    <h1>Baca, Belajar &<br><em>Berkembang</em><br>Setiap Hari</h1>
+    <p>Temukan ribuan e-book berkualitas tinggi dari penulis terbaik Indonesia & dunia. Unduh sekarang, baca kapan saja dan di mana saja.</p>
+    <div class="hero-cta">
+      <a href="#buku" class="btn-primary">🔍 Lihat Koleksi</a>
+      <a href="#cara" class="btn-outline">Cara Beli →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="book-stack">
+      <div class="book-card">
+        <div class="book-spine"></div>
+        <div class="book-icon">📊</div>
+        <div class="book-title">Bisnis &amp; Investasi</div>
+      </div>
+      <div class="book-card">
+        <div class="book-spine"></div>
+        <div class="book-icon">🧠</div>
+        <div class="book-title">Pengembangan Diri</div>
+      </div>
+      <div class="book-card">
+        <div class="book-spine"></div>
+        <div class="book-icon">💡</div>
+        <div class="book-title">Teknologi &amp; AI</div>
+      </div>
+      <div class="stats-float">
+        <div class="num">1.200+</div>
+        <div class="label">E-Book tersedia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KATEGORI -->
+<section class="section" id="kategori">
+  <div class="section-label">Telusuri Topik</div>
+  <div class="section-title">Kategori Populer</div>
+  <p class="section-sub">Dari bisnis hingga fiksi — temukan topik yang Anda sukai</p>
+  <div class="category-grid">
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">💼</span>
+      <div class="cat-name">Bisnis</div>
+      <div class="cat-count">214 buku</div>
+    </a>
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">🌱</span>
+      <div class="cat-name">Self-Help</div>
+      <div class="cat-count">186 buku</div>
+    </a>
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">💻</span>
+      <div class="cat-name">Teknologi</div>
+      <div class="cat-count">143 buku</div>
+    </a>
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">❤️</span>
+      <div class="cat-name">Romansa</div>
+      <div class="cat-count">98 buku</div>
+    </a>
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">🔬</span>
+      <div class="cat-name">Sains</div>
+      <div class="cat-count">77 buku</div>
+    </a>
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">🎨</span>
+      <div class="cat-name">Kreatif</div>
+      <div class="cat-count">65 buku</div>
+    </a>
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">🍳</span>
+      <div class="cat-name">Kuliner</div>
+      <div class="cat-count">54 buku</div>
+    </a>
+    <a href="#buku" class="cat-card">
+      <span class="cat-emoji">🧘</span>
+      <div class="cat-name">Kesehatan</div>
+      <div class="cat-count">89 buku</div>
+    </a>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section class="section" id="buku" style="background: var(--warm-white);">
+  <div class="books-header">
+    <div>
+      <div class="section-label">Koleksi Kami</div>
+      <div class="section-title">E-Book Unggulan</div>
+    </div>
+    <div class="filter-pills">
+      <button class="pill active" onclick="filterBooks('semua', this)">Semua</button>
+      <button class="pill" onclick="filterBooks('terlaris', this)">Terlaris</button>
+      <button class="pill" onclick="filterBooks('baru', this)">Terbaru</button>
+      <button class="pill" onclick="filterBooks('diskon', this)">Diskon</button>
+    </div>
+  </div>
+  <div class="books-grid" id="booksGrid">
+    <!-- Books rendered by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="cara">
+  <div style="text-align: center;">
+    <div class="section-label">Mudah & Cepat</div>
+    <div class="section-title">Cara Mendapatkan E-Book</div>
+    <p class="section-sub">Hanya 3 langkah untuk memulai membaca</p>
+  </div>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Pilih E-Book</div>
+      <div class="step-desc">Telusuri katalog kami dan temukan e-book yang Anda inginkan dari berbagai kategori.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Bayar Mudah</div>
+      <div class="step-desc">Pembayaran aman via Transfer Bank, GoPay, OVO, Dana, atau kartu kredit/debit.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Unduh & Baca</div>
+      <div class="step-desc">File PDF dikirim langsung ke email Anda. Baca di HP, tablet, atau laptop.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">Seumur Hidup</div>
+      <div class="step-desc">Akses permanen — simpan dan baca ulang kapan pun Anda mau tanpa biaya tambahan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED/STATS -->
+<section class="featured-section" id="tentang">
+  <div>
+    <div class="section-label">Mengapa Kami</div>
+    <div class="section-title">Platform E-Book Terpercaya di Indonesia</div>
+    <p>Kami mengkurasi e-book terbaik dari penulis berpengalaman untuk memastikan Anda mendapatkan nilai maksimal dari setiap rupiah.</p>
+    <ul class="featured-list">
+      <li>File PDF berkualitas tinggi, terformat rapi</li>
+      <li>Bebas DRM — baca di perangkat apa saja</li>
+      <li>Garansi uang kembali 7 hari</li>
+      <li>Update konten gratis seumur hidup</li>
+      <li>Dukungan pelanggan 7 hari seminggu</li>
+      <li>Pembayaran 100% aman & terenkripsi</li>
+    </ul>
+  </div>
+  <div class="featured-visual">
+    <div class="feat-stat">
+      <div class="num">1.200+</div>
+      <div class="lbl">E-Book tersedia</div>
+    </div>
+    <div class="feat-stat">
+      <div class="num">48K+</div>
+      <div class="lbl">Pembeli puas</div>
+    </div>
+    <div class="feat-stat">
+      <div class="num">4.9★</div>
+      <div class="lbl">Rating rata-rata</div>
+    </div>
+    <div class="feat-stat">
+      <div class="num">350+</div>
+      <div class="lbl">Penulis bergabung</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimoni">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <div class="section-label">Kata Mereka</div>
+    <div class="section-title">Testimoni Pembaca</div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Kualitas e-book di sini luar biasa! Formatnya rapi, mudah dibaca di HP. Sudah beli lebih dari 10 buku di sini dan tidak pernah kecewa."</p>
+      <div class="testi-author">
+        <div class="avatar">AR</div>
+        <div>
+          <div class="author-name">Arini Rahayu</div>
+          <div class="author-loc">Jakarta, Pengusaha</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Harga sangat terjangkau untuk ilmu yang saya dapat. Buku self-development-nya bagus banget. Pengiriman via email juga langsung, nggak perlu nunggu lama."</p>
+      <div class="testi-author">
+        <div class="avatar">BI</div>
+        <div>
+          <div class="author-name">Bima Irwansyah</div>
+          <div class="author-loc">Surabaya, Mahasiswa</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Pernah ada masalah kecil waktu download, tapi CS langsung responsif bantu. Koleksinya juga terus bertambah. Sangat direkomendasikan!"</p>
+      <div class="testi-author">
+        <div class="avatar">DN</div>
+        <div>
+          <div class="author-name">Dewi Nuraini</div>
+          <div class="author-loc">Bandung, Guru</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA NEWSLETTER -->
+<section class="cta-banner">
+  <h2>Dapatkan E-Book Gratis Setiap Bulan</h2>
+  <p>Daftar newsletter dan dapatkan rekomendasi buku pilihan + 1 e-book gratis untuk pembaca baru!</p>
+  <div class="email-form">
+    <input type="email" placeholder="Masukkan email Anda..." id="emailInput">
+    <button onclick="subscribe()">Daftar Sekarang</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">Pustaka<span style="color:var(--gold)">Digital</span></a>
+    <p>Platform e-book digital terpercaya untuk pembaca Indonesia yang ingin terus belajar dan berkembang.</p>
+  </div>
+  <div>
+    <h4>Tautan</h4>
+    <ul>
+      <li><a href="#kategori">Kategori</a></li>
+      <li><a href="#buku">E-Book</a></li>
+      <li><a href="#tentang">Tentang Kami</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Bantuan</h4>
+    <ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Cara Beli</a></li>
+      <li><a href="#">Kebijakan Refund</a></li>
+      <li><a href="#">Kontak Kami</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Ikuti Kami</h4>
+    <ul>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">TikTok</a></li>
+      <li><a href="#">YouTube</a></li>
+      <li><a href="#">Telegram</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 PustakaDigital. Hak cipta dilindungi.</span>
+  <span>Syarat & Ketentuan · Kebijakan Privasi</span>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-cover" id="modalCover"></div>
+    <div class="book-category" id="modalCat"></div>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-author" id="modalAuthor"></div>
+    <div class="modal-features" id="modalFeats"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-price-row">
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="book-rating"><span>★★★★★</span> <span id="modalRating"></span></div>
+    </div>
+    <button class="btn-buy-full" onclick="buyBook()">🛒 Beli Sekarang</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const books = [
+  { id:1, emoji:'📈', bg:'#EBF5FF', title:'Rich Dad Poor Dad: Edisi Indonesia', author:'Robert Kiyosaki', cat:'Bisnis', price:'Rp 79.000', oldPrice:'Rp 149.000', rating:'4.9 (2.1k)', badge:'Diskon', tag:'diskon', desc:'Ubah cara pandang Anda tentang uang dan investasi. Buku wajib bagi siapa pun yang ingin meraih kebebasan finansial. Tersedia dalam format PDF berkualitas tinggi.', feats:['PDF 285 hal','Seumur hidup','Cetak mandiri'] },
+  { id:2, emoji:'🧠', bg:'#FFF3E0', title:'Atomic Habits: Kebiasaan Luar Biasa', author:'James Clear', cat:'Self-Help', price:'Rp 89.000', oldPrice:null, rating:'5.0 (1.8k)', badge:'Terlaris', tag:'terlaris', desc:'Panduan ilmiah untuk membangun kebiasaan baik dan menghilangkan kebiasaan buruk. Metode terbukti dari riset terkini ilmu perilaku manusia.', feats:['PDF 320 hal','Update gratis','Bonus worksheet'] },
+  { id:3, emoji:'💻', bg:'#F3E5F5', title:'Belajar Python dari Nol', author:'Andi Wijaya', cat:'Teknologi', price:'Rp 119.000', oldPrice:'Rp 180.000', rating:'4.8 (943)', badge:'Baru', tag:'baru', desc:'Panduan lengkap belajar Python untuk pemula hingga mahir. Dilengkapi dengan latihan soal dan proyek nyata yang bisa langsung dipraktikkan.', feats:['PDF 410 hal','Kode sumber','Video bonus'] },
+  { id:4, emoji:'🚀', bg:'#E8F5E9', title:'Zero to One: Startup Indonesia', author:'Peter Thiel', cat:'Bisnis', price:'Rp 69.000', oldPrice:null, rating:'4.7 (760)', badge:null, tag:'semua', desc:'Panduan membangun startup dari nol. Bagaimana menciptakan sesuatu yang benar-benar baru dan membangun bisnis yang mendominasi pasarnya.', feats:['PDF 198 hal','Seumur hidup'] },
+  { id:5, emoji:'🌿', bg:'#F1F8E9', title:'Mindfulness untuk Kehidupan Modern', author:'Sari Kusuma', cat:'Kesehatan', price:'Rp 55.000', oldPrice:'Rp 95.000', rating:'4.9 (512)', badge:'Diskon', tag:'diskon', desc:'Teknik mindfulness yang terbukti secara ilmiah untuk mengurangi stres, meningkatkan fokus, dan mencapai ketenangan pikiran di era serba cepat ini.', feats:['PDF 220 hal','Panduan meditasi','Audio bonus'] },
+  { id:6, emoji:'❤️', bg:'#FCE4EC', title:'Seni Mencintai Diri Sendiri', author:'Rina Hartono', cat:'Self-Help', price:'Rp 49.000', oldPrice:null, rating:'4.8 (1.2k)', badge:'Baru', tag:'baru', desc:'Temukan cara merawat diri sendiri, menetapkan batasan yang sehat, dan membangun hubungan yang bermakna. Buku yang mengubah cara Anda memandang diri.', feats:['PDF 180 hal','Jurnal interaktif'] },
+  { id:7, emoji:'📊', bg:'#E3F2FD', title:'Data Analytics untuk Bisnis', author:'Budi Santoso', cat:'Teknologi', price:'Rp 135.000', oldPrice:'Rp 200.000', rating:'4.7 (334)', badge:'Diskon', tag:'diskon', desc:'Kuasai analisis data bisnis menggunakan Excel, Python, dan Power BI. Lengkap dengan studi kasus nyata dari perusahaan-perusahaan Indonesia terkemuka.', feats:['PDF 380 hal','Dataset latihan','Template Excel'] },
+  { id:8, emoji:'🍳', bg:'#FFF8E1', title:'Masak Sehat 30 Menit', author:'Chef Anita', cat:'Kuliner', price:'Rp 45.000', oldPrice:null, rating:'4.9 (876)', badge:'Terlaris', tag:'terlaris', desc:'100 resep masakan sehat bergizi yang bisa dibuat dalam 30 menit. Cocok untuk orang sibuk yang tetap ingin makan enak dan bergizi setiap hari.', feats:['PDF 210 hal','100 resep','Full colour'] },
+];
+
+let currentBook = null;
+
+function renderBooks(filter = 'semua') {
+  const grid = document.getElementById('booksGrid');
+  const filtered = filter === 'semua' ? books : books.filter(b => b.tag === filter || (filter === 'terlaris' && b.badge === 'Terlaris') || (filter === 'baru' && b.badge === 'Baru') || (filter === 'diskon' && b.badge === 'Diskon'));
+  grid.innerHTML = filtered.map(b => `
+    <div class="book-item" onclick="openModal(${b.id})">
+      <div class="book-cover" style="background:${b.bg}">
+        ${b.emoji}
+        ${b.badge ? `<div class="book-badge ${b.badge === 'Baru' ? 'new' : ''}">${b.badge}</div>` : ''}
+      </div>
+      <div class="book-info">
+        <div class="book-category">${b.cat}</div>
+        <div class="book-name">${b.title}</div>
+        <div class="book-author">oleh ${b.author}</div>
+        <div class="book-rating"><span>★★★★★</span> ${b.rating}</div>
+        <div class="book-footer">
+          <div class="book-price">
+            ${b.oldPrice ? `<span class="old">${b.oldPrice}</span>` : ''}${b.price}
+          </div>
+          <button class="btn-buy" onclick="event.stopPropagation(); openModal(${b.id})">Beli</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterBooks(filter, el) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderBooks(filter);
+}
+
+function openModal(id) {
+  const b = books.find(x => x.id === id);
+  currentBook = b;
+  document.getElementById('modalCover').style.background = b.bg;
+  document.getElementById('modalCover').textContent = b.emoji;
+  document.getElementById('modalCat').textContent = b.cat;
+  document.getElementById('modalTitle').textContent = b.title;
+  document.getElementById('modalAuthor').textContent = 'oleh ' + b.author;
+  document.getElementById('modalDesc').textContent = b.desc;
+  document.getElementById('modalPrice').textContent = b.price;
+  document.getElementById('modalRating').textContent = b.rating;
+  document.getElementById('modalFeats').innerHTML = b.feats.map(f => `<span class="feat-tag">✓ ${f}</span>`).join('');
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+function buyBook() {
+  document.getElementById('modal').classList.remove('open');
+  showToast('✅ ' + currentBook.title + ' ditambahkan! Lanjutkan pembayaran...');
+}
+
+function subscribe() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) {
+    showToast('⚠️ Masukkan alamat email yang valid.');
+    return;
+  }
+  document.getElementById('emailInput').value = '';
+  showToast('🎉 Berhasil daftar! Cek email untuk e-book gratis Anda.');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+renderBooks();
+</script>
+</body>
+</html>
